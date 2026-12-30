@@ -35,4 +35,10 @@ class User extends Authenticatable
     {
         return $this->hasMany(Review::class);
     }
+
+    // Check admin role
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
 }
